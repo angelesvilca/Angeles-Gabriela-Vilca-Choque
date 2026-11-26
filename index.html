@@ -1,180 +1,684 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil Académico y CV</title>
+
+    <meta name="description" content="Perfil académico y personal de Ángeles Gabriela Vilca Choque.">
+    <title>Ángeles Gabriela | Mi perfil académico</title>
+
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #e6f7ff; /* Fondo general en celeste muy claro */
-            color: #2c3e50;
+        /* CONFIGURACIÓN GENERAL */
+        :root {
+            --primary: #008da8;
+            --dark: #07536b;
+            --light: #e9f8fc;
+            --white: #ffffff;
+            --text: #304653;
+            --border: #ccebf1;
+            --shadow: 0 8px 25px rgba(0, 105, 130, 0.10);
+        }
+
+        * {
             margin: 0;
-            padding: 30px 20px;
-            display: flex;
-            justify-content: center;
-        }
-
-        /* Cuadro principal contenedor */
-        .container {
-            max-width: 800px;
-            width: 100%;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0, 168, 204, 0.15); /* Sombra suave en tono aqua */
-            border-top: 6px solid #00a8cc; /* Barra superior en aqua */
-        }
-
-        header {
-            text-align: center;
-            border-bottom: 2px solid #e0f2fe;
-            padding-bottom: 25px;
-        }
-
-        .profile-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid #00a8cc; /* Borde aqua para la foto */
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        h1 {
-            margin: 15px 0 5px 0;
-            color: #005f73; /* Azul verdoso oscuro para el nombre */
-        }
-
-        .subtitle {
-            color: #0088a3;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        /* Botones de redes sociales */
-        .social-links a {
-            display: inline-block;
-            margin: 0 5px;
-            padding: 8px 16px;
-            background-color: #e0f7fa;
-            color: #007791;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 20px;
-            transition: 0.3s;
-        }
-
-        .social-links a:hover {
-            background-color: #00a8cc;
-            color: #ffffff;
-        }
-
-        h2 {
-            color: #005f73;
-            border-left: 5px solid #00a8cc;
-            padding-left: 12px;
-            margin-top: 35px;
-            font-size: 1.4rem;
-        }
-
-        /* Cuadros/tarjetas para profesores y compañeros */
-        ul {
-            list-style: none;
             padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
-        li {
-            background: #f4fbfd; /* Fondo celeste pastel para cada ítem */
-            border: 1px solid #bbeeef;
-            margin: 10px 0;
-            padding: 14px 20px;
-            border-radius: 10px;
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #e6f7ff, #f5fcff);
+            color: var(--text);
+            line-height: 1.7;
+            padding: 25px 15px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        /* CONTENEDOR */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: auto;
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* BARRA SUPERIOR */
+        .topbar {
+            background: var(--dark);
+            color: white;
+            padding: 13px 35px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        li a {
-            color: #0088a3;
+        .topbar span {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .topbar button {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            padding: 7px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .topbar button:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 17px;
+            background: #f4fbfd;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav a {
             text-decoration: none;
-            font-weight: bold;
-            background: #ffffff;
-            padding: 6px 14px;
-            border-radius: 6px;
-            border: 1px solid #00a8cc;
-            transition: 0.3s;
+            font-weight: 600;
+            font-size: .92rem;
+            color: var(--dark);
+            transition: .3s;
         }
 
-        li a:hover {
-            background: #00a8cc;
-            color: #ffffff;
+        nav a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ENCABEZADO */
+        header {
+            text-align: center;
+            padding: 45px 25px 35px;
+            background: linear-gradient(145deg, #f1fbff, #ffffff);
+        }
+
+        .profile-img {
+            width: 165px;
+            height: 165px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            outline: 3px solid var(--primary);
+            box-shadow: var(--shadow);
+            transition: transform .4s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.06) rotate(2deg);
+        }
+
+        h1 {
+            color: var(--dark);
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+
+        .subtitle {
+            color: var(--primary);
+            font-weight: 600;
+            margin: 7px 0 18px;
+        }
+
+        /* UNIVERSIDAD */
+        .university {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 20px auto;
+            padding: 12px 20px;
+            max-width: 430px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .university img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .university p {
+            text-align: left;
+            font-size: .85rem;
+        }
+
+        .university strong {
+            color: var(--dark);
+        }
+
+        /* REDES */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            text-decoration: none;
+            background: var(--primary);
+            color: white;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .social-links a:hover {
+            background: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* SECCIONES */
+        section {
+            padding: 30px 45px;
+            border-top: 1px solid #edf5f7;
+        }
+
+        h2 {
+            color: var(--dark);
+            font-size: 1.45rem;
+            margin-bottom: 20px;
+            padding-left: 13px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .about-text {
+            text-align: justify;
+        }
+
+        /* HABILIDADES */
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: var(--light);
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: .9rem;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .skill:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* TARJETAS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+        }
+
+        .card {
+            padding: 20px;
+            background: #f5fbfd;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .card h3 {
+            color: var(--dark);
+            font-size: 1rem;
+            margin-bottom: 7px;
+        }
+
+        .card p {
+            font-size: .93rem;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 12px;
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* FORMACIÓN */
+        .education {
+            border-left: 3px solid var(--primary);
+            padding-left: 20px;
+            margin-left: 8px;
+        }
+
+        .education h3 {
+            color: var(--dark);
+        }
+
+        /* BOTÓN VOLVER ARRIBA */
+        #backTop {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: none;
+            box-shadow: var(--shadow);
+        }
+
+        #backTop:hover {
+            background: var(--dark);
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: .9rem;
+        }
+
+        /* MODO OSCURO */
+        body.dark-mode {
+            --white: #172d39;
+            --text: #e2edf2;
+            --light: #234454;
+            --border: #355766;
+            --dark: #0c2634;
+            background: #102631;
+        }
+
+        .dark-mode .container {
+            background: var(--white);
+        }
+
+        .dark-mode header,
+        .dark-mode nav,
+        .dark-mode .card,
+        .dark-mode .university {
+            background: #203c49;
+        }
+
+        .dark-mode nav a,
+        .dark-mode h1,
+        .dark-mode h2,
+        .dark-mode .card h3,
+        .dark-mode .university strong {
+            color: #a6e9f6;
+        }
+
+        .dark-mode .topbar,
+        .dark-mode footer {
+            background: #091c26;
+        }
+
+        .dark-mode .skill {
+            background: #294b5b;
+            color: #d8f6ff;
+        }
+
+        .dark-mode .university p {
+            color: #e2edf2;
+        }
+
+        /* CELULARES */
+        @media (max-width: 650px) {
+            body {
+                padding: 10px;
+            }
+
+            .topbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: .8rem;
+            }
+
+            header {
+                padding: 35px 15px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .university {
+                max-width: 100%;
+            }
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <header>
-        <!-- FOTO: -->
-        <img src="Gemini_Generated_Image_4wwvn44wwvn44wwv.jpg" alt="Foto de Perfil" class="profile-img">
-        
-        <!-- 1. TU NOMBRE -->
-        <h1>Angeles Gabriela Vilca Choque</h1>
-        
-        <!-- 2. TU CARRERA Y UNIVERSIDAD -->
-        <p class="subtitle">Estudiante de Administración de Empresas en Universidad Católica San Pablo</p>
-        
-        <!-- 3. ENLACES A TUS REDES -->
-        <div class="social-links">
-            <a href="www.linkedin.com/in/angeles-gabriela-vilca-choque-53a967449" target="_blank">LinkedIn</a>
-            <a href="https://github.com/angelesvilca" target="_blank">GitHub</a>
+
+    <!-- BARRA SUPERIOR -->
+    <div class="topbar">
+        <span>MI PORTAFOLIO PERSONAL | 2026</span>
+        <button id="themeButton" onclick="toggleTheme()">
+            ☾ Modo oscuro
+        </button>
+    </div>
+
+    <!-- MENÚ -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#formacion">Formación</a>
+        <a href="#profesores">Profesores</a>
+        <a href="#companeros">Compañeros</a>
+    </nav>
+
+    <!-- PRESENTACIÓN -->
+    <header id="inicio">
+
+        <!-- FOTO DE PERFIL -->
+        <img
+            src="images/foto-perfil.jpg"
+            alt="Fotografía de Ángeles Gabriela Vilca Choque"
+            class="profile-img"
+        >
+
+        <h1>Ángeles Gabriela Vilca Choque</h1>
+
+        <p class="subtitle">
+            Estudiante de Administración de Negocios
+        </p>
+
+        <!-- LOGO UCSP -->
+        <div class="university">
+
+            <img
+                src="images/logo-ucsp.png"
+                alt="Logo de la Universidad Católica San Pablo"
+            >
+
+            <p>
+                <strong>Universidad Católica San Pablo</strong><br>
+                Arequipa, Perú
+            </p>
+
         </div>
+
+        <!-- REDES SOCIALES -->
+        <div class="social-links">
+
+            <a
+                href="https://www.linkedin.com/in/angeles-gabriela-vilca-choque-53a967449/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                LinkedIn
+            </a>
+
+            <a
+                href="https://github.com/angelesvilca"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                GitHub
+            </a>
+
+        </div>
+
     </header>
 
-    <!-- 4. TU DESCRIPCIÓN PERSONAL / CV -->
-    <section>
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi">
+
         <h2>Sobre mí</h2>
-        <p>¡Hola! Soy estudiante de Administración de Empresas. ¡Hola! Soy una apasionada y creadora multidisciplinaria impulsada por la curiosidad artística y la expresión en todas sus formas. Mi universo creativo se divide entre el sonido, el movimiento y el aprendizaje continuo.
 
-En el ámbito musical, interpretó piano, guitarra acústica y guitarra eléctrica, utilizándolos como herramientas para conectar con emociones y explorar distintos matices sonoros. Mi conexión con las artes escénicas se extiende a través de la danza, donde abarco una amplia variedad de géneros que van desde la energía urbana del Hip Hop, Breaking y Dancehall, hasta la riqueza cultural de la Marinera y el Afrofusion.
+        <p class="about-text">
+            ¡Hola! Soy estudiante de Administración de Negocios y me considero
+            una persona apasionada por el aprendizaje, la creatividad y la
+            expresión en sus distintas formas.
 
-Además, encuentro en la pintura y la lectura dos vías fundamentales para nutrir mi imaginación, inspirar nuevos proyectos y mantener una perspectiva creativa en constante evolución.
+            Mi universo creativo se divide entre el sonido, el movimiento
+            y el aprendizaje continuo. En el ámbito musical, interpreto
+            piano, guitarra acústica y guitarra eléctrica, utilizándolos
+            como herramientas para conectar con emociones y explorar
+            distintos matices sonoros.
 
-Con un perfil multicultural y mente abierta, continúo expandiendo mis horizontes lingüísticos: cuento con conocimientos en inglés y portugués, y me encuentro explorando de manera activa el idioma coreano..</p>
+            Mi conexión con las artes escénicas se extiende a través de
+            la danza, donde abarco una variedad de géneros que van desde
+            la energía urbana del Hip Hop, Breaking y Dancehall, hasta
+            la riqueza cultural de la Marinera y el Afrofusion.
+
+            Además, encuentro en la pintura y la lectura dos vías
+            fundamentales para nutrir mi imaginación, inspirar nuevos
+            proyectos y mantener una perspectiva creativa en constante
+            evolución.
+
+            Cuento con conocimientos de inglés y portugués, y actualmente
+            me encuentro explorando el idioma coreano.
+        </p>
+
     </section>
 
-    <!-- 5. SECCIÓN DE PROFESORES Y SUS LINKEDIN -->
-    <section>
-        <h2>Mis Profesores</h2>
-        <ul>
-            <li>
-                <span><strong>Introducción a la Computación:</strong> Ernesto Cuadros Vargas</span>
-                <a href="https://www.linkedin.com/in/ecuadrosv/" target="_blank">LinkedIn del Profesor</a>
-            </li>
-            <li>
-                <span><strong>Desarrollo de Habilidades Para el Trabajo en Equipo:</strong> Claudia Mabel Calisaya Carpio
-</span>
-                <a href="http://www.linkedin.com/in/claudia-calisaya-carpio-5821a3" target="_blank">LinkedIn del Profesor</a>
-            </li>
-        </ul>
+    <!-- HABILIDADES -->
+    <section id="habilidades">
+
+        <h2>Mis intereses y habilidades</h2>
+
+        <div class="skills">
+            <span class="skill">Administración</span>
+            <span class="skill">Creatividad</span>
+            <span class="skill">Trabajo en equipo</span>
+            <span class="skill">Piano</span>
+            <span class="skill">Guitarra</span>
+            <span class="skill">Hip Hop</span>
+            <span class="skill">Breaking</span>
+            <span class="skill">Dancehall</span>
+            <span class="skill">Marinera</span>
+            <span class="skill">Pintura</span>
+            <span class="skill">Lectura</span>
+            <span class="skill">Inglés</span>
+            <span class="skill">Portugués</span>
+            <span class="skill">Coreano</span>
+        </div>
+
     </section>
 
-    <!-- 6. SECCIÓN DE WEBS DE COMPAÑEROS -->
-    <section>
-        <h2>Páginas de mis Compañeros</h2>
-        <ul>
-            <li>
-                <span>Jesser Yarleque</span>
-                <a href="https://www.linkedin.com/in/jesser-yarleque-588195358/" target="_blank">Ver Sitio Web</a>
-            </li>
-            <li>
-                <span>Lucciana Cruz Guzman</span>
-                <a href="https://www.linkedin.com/in/luccianna-cruz-guzmán-b3a9b1449?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank">Ver Sitio Web</a>
-            </li>
-        </ul>
+    <!-- FORMACIÓN ACADÉMICA -->
+    <section id="formacion">
+
+        <h2>Formación académica</h2>
+
+        <div class="education">
+            <h3>Universidad Católica San Pablo</h3>
+            <p>Estudiante de Administración de Negocios.</p>
+            <p>Arequipa, Perú.</p>
+        </div>
+
     </section>
+
+    <!-- PROFESORES -->
+    <section id="profesores">
+
+        <h2>Mis profesores</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Introducción a la Computación</h3>
+                <p>Ernesto Cuadros Vargas</p>
+
+                <a
+                    href="https://www.linkedin.com/in/ecuadrosv/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver perfil de LinkedIn →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Desarrollo de Habilidades para el Trabajo en Equipo</h3>
+                <p>Claudia Mabel Calisaya Carpio</p>
+
+                <a
+                    href="https://www.linkedin.com/in/claudia-calisaya-carpio-5821a3/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Ver perfil de LinkedIn →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- COMPAÑEROS -->
+    <section id="companeros">
+
+        <h2>Páginas de mis compañeros</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Jesser Yarleque</h3>
+                <p>Conoce su perfil profesional.</p>
+
+                <a
+                    href="https://www.linkedin.com/in/jesser-yarleque-588195358/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visitar perfil →
+                </a>
+            </div>
+
+            <div class="card">
+                <h3>Lucciana Cruz Guzmán</h3>
+                <p>Conoce su perfil profesional.</p>
+
+                <a
+                    href="https://www.linkedin.com/in/luccianna-cruz-guzmán-b3a9b1449/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Visitar perfil →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© <span id="year"></span> Ángeles Gabriela Vilca Choque</p>
+        <p>Mi perfil académico y personal | UCSP</p>
+    </footer>
+
 </div>
+
+<!-- BOTÓN VOLVER ARRIBA -->
+<button id="backTop" onclick="goTop()" title="Volver arriba">
+    ↑
+</button>
+
+<script>
+
+    // CAMBIAR ENTRE MODO CLARO Y OSCURO
+    function toggleTheme() {
+
+        document.body.classList.toggle("dark-mode");
+
+        const button = document.getElementById("themeButton");
+
+        if (document.body.classList.contains("dark-mode")) {
+            button.textContent = "☀ Modo claro";
+        } else {
+            button.textContent = "☾ Modo oscuro";
+        }
+    }
+
+    // MOSTRAR BOTÓN AL DESPLAZARSE
+    const backTop = document.getElementById("backTop");
+
+    window.addEventListener("scroll", function () {
+
+        if (window.scrollY > 300) {
+            backTop.style.display = "block";
+        } else {
+            backTop.style.display = "none";
+        }
+
+    });
+
+    // VOLVER ARRIBA
+    function goTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    // AÑO AUTOMÁTICO
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
+
