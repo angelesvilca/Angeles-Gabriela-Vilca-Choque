@@ -4,12 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="Perfil académico y personal de Ángeles Gabriela Vilca Choque.">
+
     <title>Ángeles Gabriela | Mi perfil académico</title>
 
     <style>
-        /* CONFIGURACIÓN GENERAL */
+        /* =========================
+           CONFIGURACIÓN GENERAL
+        ========================= */
+
         :root {
             --primary: #008da8;
             --dark: #07536b;
@@ -17,6 +20,8 @@
             --white: #ffffff;
             --text: #304653;
             --border: #ccebf1;
+            --background: #e6f7ff;
+            --card: #f5fbfd;
             --shadow: 0 8px 25px rgba(0, 105, 130, 0.10);
         }
 
@@ -33,13 +38,17 @@
             color: var(--text);
             line-height: 1.7;
             padding: 25px 15px;
+            transition: background 0.3s, color 0.3s;
         }
 
         a {
             color: inherit;
         }
 
-        /* CONTENEDOR */
+        /* =========================
+           CONTENEDOR PRINCIPAL
+        ========================= */
+
         .container {
             max-width: 1000px;
             width: 100%;
@@ -50,7 +59,10 @@
             box-shadow: var(--shadow);
         }
 
-        /* BARRA SUPERIOR */
+        /* =========================
+           BARRA SUPERIOR
+        ========================= */
+
         .topbar {
             background: var(--dark);
             color: white;
@@ -65,16 +77,18 @@
         .topbar span {
             font-size: 0.9rem;
             letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .topbar button {
             background: transparent;
             border: 1px solid white;
             color: white;
-            padding: 7px 13px;
+            padding: 8px 15px;
             border-radius: 20px;
             cursor: pointer;
-            transition: .3s;
+            transition: 0.3s;
+            font-size: 0.9rem;
         }
 
         .topbar button:hover {
@@ -82,7 +96,10 @@
             color: var(--dark);
         }
 
-        /* NAVEGACIÓN */
+        /* =========================
+           MENÚ DE NAVEGACIÓN
+        ========================= */
+
         nav {
             display: flex;
             justify-content: center;
@@ -96,62 +113,73 @@
         nav a {
             text-decoration: none;
             font-weight: 600;
-            font-size: .92rem;
+            font-size: 0.92rem;
             color: var(--dark);
-            transition: .3s;
+            transition: 0.3s;
         }
 
-        nav a:hover {
+        nav a:hover,
+        nav a.active {
             color: var(--primary);
             transform: translateY(-2px);
         }
 
-        /* ENCABEZADO */
+        /* =========================
+           PRESENTACIÓN
+        ========================= */
+
         header {
             text-align: center;
-            padding: 45px 25px 35px;
+            padding: 55px 25px 45px;
             background: linear-gradient(145deg, #f1fbff, #ffffff);
         }
-        
-        }
-        
+
+        .welcome {
+            display: inline-block;
+            background: var(--light);
+            color: var(--dark);
+            padding: 7px 18px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
         }
 
         h1 {
             color: var(--dark);
-            font-size: 2rem;
-            margin-top: 20px;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
         }
 
         .subtitle {
             color: var(--primary);
             font-weight: 600;
-            margin: 7px 0 18px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
         }
 
+        .university-text {
+            color: var(--text);
+            margin-top: 12px;
+            font-size: 0.95rem;
         }
 
-        }
-
-        }
-
-        /* REDES */
         .social-links {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-top: 20px;
+            margin-top: 25px;
         }
 
         .social-links a {
             text-decoration: none;
             background: var(--primary);
             color: white;
-            padding: 9px 20px;
+            padding: 10px 22px;
             border-radius: 25px;
             font-weight: 600;
-            transition: .3s;
+            transition: 0.3s;
         }
 
         .social-links a:hover {
@@ -159,25 +187,33 @@
             transform: translateY(-3px);
         }
 
-        /* SECCIONES */
+        /* =========================
+           SECCIONES
+        ========================= */
+
         section {
-            padding: 30px 45px;
+            padding: 35px 45px;
             border-top: 1px solid #edf5f7;
+            scroll-margin-top: 20px;
         }
 
         h2 {
             color: var(--dark);
             font-size: 1.45rem;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             padding-left: 13px;
             border-left: 5px solid var(--primary);
         }
 
         .about-text {
             text-align: justify;
+            white-space: normal;
         }
 
-        /* HABILIDADES */
+        /* =========================
+           HABILIDADES E INTERESES
+        ========================= */
+
         .skills {
             display: flex;
             flex-wrap: wrap;
@@ -190,9 +226,9 @@
             border: 1px solid var(--border);
             padding: 8px 16px;
             border-radius: 20px;
-            font-size: .9rem;
+            font-size: 0.9rem;
             font-weight: 600;
-            transition: .3s;
+            transition: 0.3s;
         }
 
         .skill:hover {
@@ -201,19 +237,22 @@
             transform: translateY(-3px);
         }
 
-        /* TARJETAS */
+        /* =========================
+           TARJETAS
+        ========================= */
+
         .cards {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 17px;
+            gap: 18px;
         }
 
         .card {
-            padding: 20px;
-            background: #f5fbfd;
+            padding: 22px;
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 13px;
-            transition: .3s;
+            transition: 0.3s;
         }
 
         .card:hover {
@@ -225,26 +264,31 @@
         .card h3 {
             color: var(--dark);
             font-size: 1rem;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
         .card p {
-            font-size: .93rem;
+            font-size: 0.93rem;
         }
 
         .card a {
             display: inline-block;
-            margin-top: 12px;
+            margin-top: 13px;
             text-decoration: none;
             color: var(--primary);
             font-weight: bold;
+            transition: 0.3s;
         }
 
         .card a:hover {
+            color: var(--dark);
             text-decoration: underline;
         }
 
-        /* FORMACIÓN */
+        /* =========================
+           FORMACIÓN ACADÉMICA
+        ========================= */
+
         .education {
             border-left: 3px solid var(--primary);
             padding-left: 20px;
@@ -253,45 +297,79 @@
 
         .education h3 {
             color: var(--dark);
+            margin-bottom: 5px;
         }
 
-        /* BOTÓN VOLVER ARRIBA */
+        /* =========================
+           ANIMACIONES
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           BOTÓN VOLVER ARRIBA
+        ========================= */
+
         #backTop {
             position: fixed;
             bottom: 25px;
             right: 25px;
-            width: 45px;
-            height: 45px;
+            width: 48px;
+            height: 48px;
             border: none;
             border-radius: 50%;
             background: var(--primary);
             color: white;
-            font-size: 22px;
+            font-size: 23px;
             cursor: pointer;
             display: none;
             box-shadow: var(--shadow);
+            transition: 0.3s;
+            z-index: 100;
         }
 
         #backTop:hover {
             background: var(--dark);
+            transform: translateY(-4px);
         }
 
-        /* PIE DE PÁGINA */
+        /* =========================
+           PIE DE PÁGINA
+        ========================= */
+
         footer {
             background: var(--dark);
             color: white;
             text-align: center;
             padding: 25px;
-            font-size: .9rem;
+            font-size: 0.9rem;
         }
 
-        /* MODO OSCURO */
+        footer p + p {
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+
+        /* =========================
+           MODO OSCURO
+        ========================= */
+
         body.dark-mode {
             --white: #172d39;
             --text: #e2edf2;
-            --light: #234454;
+            --light: #294b5b;
             --border: #355766;
             --dark: #0c2634;
+            --card: #203c49;
             background: #102631;
         }
 
@@ -300,9 +378,7 @@
         }
 
         .dark-mode header,
-        .dark-mode nav,
-        .dark-mode .card,
-        .dark-mode .university {
+        .dark-mode nav {
             background: #203c49;
         }
 
@@ -310,7 +386,7 @@
         .dark-mode h1,
         .dark-mode h2,
         .dark-mode .card h3,
-        .dark-mode .university strong {
+        .dark-mode .education h3 {
             color: #a6e9f6;
         }
 
@@ -324,11 +400,15 @@
             color: #d8f6ff;
         }
 
-        .dark-mode .university p {
-            color: #e2edf2;
+        .dark-mode .welcome {
+            background: #294b5b;
+            color: #d8f6ff;
         }
 
-        /* CELULARES */
+        /* =========================
+           DISEÑO PARA CELULARES
+        ========================= */
+
         @media (max-width: 650px) {
             body {
                 padding: 10px;
@@ -337,34 +417,62 @@
             .topbar {
                 justify-content: center;
                 text-align: center;
+                padding: 15px;
             }
 
             nav {
                 gap: 13px;
+                padding: 15px 10px;
             }
 
             nav a {
-                font-size: .8rem;
+                font-size: 0.8rem;
             }
 
             header {
-                padding: 35px 15px;
+                padding: 40px 15px;
             }
 
             h1 {
-                font-size: 1.6rem;
+                font-size: 1.7rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
             }
 
             section {
-                padding: 25px 20px;
+                padding: 28px 20px;
             }
 
             .cards {
                 grid-template-columns: 1fr;
             }
 
-            .university {
-                max-width: 100%;
+            .about-text {
+                text-align: left;
+            }
+
+            #backTop {
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        /* RESPETAR PREFERENCIA DE MENOS MOVIMIENTO */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
@@ -375,27 +483,35 @@
 <div class="container">
 
     <!-- BARRA SUPERIOR -->
+
     <div class="topbar">
+
         <span>MI PORTAFOLIO PERSONAL | 2026</span>
-        <button id="themeButton" onclick="toggleTheme()">
+
+        <button id="themeButton" type="button">
             ☾ Modo oscuro
         </button>
+
     </div>
 
-    <!-- MENÚ -->
+    <!-- MENÚ DE NAVEGACIÓN -->
+
     <nav>
+
         <a href="#inicio">Inicio</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#habilidades">Habilidades</a>
         <a href="#formacion">Formación</a>
         <a href="#profesores">Profesores</a>
         <a href="#companeros">Compañeros</a>
+
     </nav>
 
     <!-- PRESENTACIÓN -->
+
     <header id="inicio">
 
-        >
+        <span class="welcome">¡Bienvenido/a a mi espacio personal!</span>
 
         <h1>Ángeles Gabriela Vilca Choque</h1>
 
@@ -403,25 +519,21 @@
             Estudiante de Administración de Negocios
         </p>
 
-    
-            >
-
-            <p>
-                <strong>Universidad Católica San Pablo</strong><br>
-                Arequipa, Perú
-            </p>
-
-        </div>
+        <p class="university-text">
+            <strong>Universidad Católica San Pablo</strong><br>
+            Arequipa, Perú
+        </p>
 
         <!-- REDES SOCIALES -->
+
         <div class="social-links">
 
             <a
-                href="www.linkedin.com/in/angeles-gabriela-vilca-choque-53a967449"
+                href="https://www.linkedin.com/in/angeles-gabriela-vilca-choque-53a967449/"
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                LinkedIn
+                Mi LinkedIn ↗
             </a>
 
             <a
@@ -429,7 +541,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                GitHub
+                Mi GitHub ↗
             </a>
 
         </div>
@@ -437,7 +549,8 @@
     </header>
 
     <!-- SOBRE MÍ -->
-    <section id="sobre-mi">
+
+    <section id="sobre-mi" class="reveal">
 
         <h2>Sobre mí</h2>
 
@@ -469,11 +582,13 @@
     </section>
 
     <!-- HABILIDADES -->
-    <section id="habilidades">
+
+    <section id="habilidades" class="reveal">
 
         <h2>Mis intereses y habilidades</h2>
 
         <div class="skills">
+
             <span class="skill">Administración</span>
             <span class="skill">Creatividad</span>
             <span class="skill">Trabajo en equipo</span>
@@ -483,60 +598,73 @@
             <span class="skill">Breaking</span>
             <span class="skill">Dancehall</span>
             <span class="skill">Marinera</span>
+            <span class="skill">Afrofusion</span>
             <span class="skill">Pintura</span>
             <span class="skill">Lectura</span>
             <span class="skill">Inglés</span>
             <span class="skill">Portugués</span>
             <span class="skill">Coreano</span>
+
         </div>
 
     </section>
 
     <!-- FORMACIÓN ACADÉMICA -->
-    <section id="formacion">
+
+    <section id="formacion" class="reveal">
 
         <h2>Formación académica</h2>
 
         <div class="education">
+
             <h3>Universidad Católica San Pablo</h3>
+
             <p>Estudiante de Administración de Negocios.</p>
+
             <p>Arequipa, Perú.</p>
+
         </div>
 
     </section>
 
     <!-- PROFESORES -->
-    <section id="profesores">
+
+    <section id="profesores" class="reveal">
 
         <h2>Mis profesores</h2>
 
         <div class="cards">
 
             <div class="card">
+
                 <h3>Introducción a la Computación</h3>
+
                 <p>Ernesto Cuadros Vargas</p>
 
                 <a
-                    href="linkedin.com/in/ecuadrosv"
+                    href="https://www.linkedin.com/in/ecuadrosv/"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Ver perfil de LinkedIn →
+                    Ver perfil de LinkedIn ↗
                 </a>
+
             </div>
 
             <div class="card">
+
                 <h3>Desarrollo de Habilidades para el Trabajo en Equipo</h3>
+
                 <p>Claudia Mabel Calisaya Carpio</p>
 
                 <a
-                    href="
-linkedin.com/in/claudia-calisaya-carpio-5821a0173"
+                    href="https://www.linkedin.com/in/claudia-calisaya-carpio-5821a0173/"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Ver perfil de LinkedIn →
+                    Ver perfil de LinkedIn ↗
                 </a>
+
             </div>
 
         </div>
@@ -544,37 +672,43 @@ linkedin.com/in/claudia-calisaya-carpio-5821a0173"
     </section>
 
     <!-- COMPAÑEROS -->
-    <section id="companeros">
+
+    <section id="companeros" class="reveal">
 
         <h2>Páginas de mis compañeros</h2>
 
         <div class="cards">
 
             <div class="card">
+
                 <h3>Jesser Yarleque</h3>
+
                 <p>Conoce su perfil profesional.</p>
 
                 <a
-                    href="
-linkedin.com/in/yasser-yarlaque-1715482b3"
+                    href="https://www.linkedin.com/in/yasser-yarlaque-1715482b3/"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Visitar perfil →
+                    Visitar perfil ↗
                 </a>
+
             </div>
 
             <div class="card">
-                <h3>Lucciana Cruz Guzmán</h3>
+
+                <h3>Lucciana Antonella Cruz Guzmán</h3>
+
                 <p>Conoce su perfil profesional.</p>
 
                 <a
-                    href="linkedin.com/in/luccianna-antonella-cruz-guzmán-b3a9b1449"
+                    href="https://www.linkedin.com/in/luccianna-antonella-cruz-guzm%C3%A1n-b3a9b1449/"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Visitar perfil →
+                    Visitar perfil ↗
                 </a>
+
             </div>
 
         </div>
@@ -582,35 +716,51 @@ linkedin.com/in/yasser-yarlaque-1715482b3"
     </section>
 
     <!-- PIE DE PÁGINA -->
+
     <footer>
-        <p>© <span id="year"></span> Ángeles Gabriela Vilca Choque</p>
-        <p>Mi perfil académico y personal | UCSP</p>
+
+        <p>
+            © <span id="year"></span> Ángeles Gabriela Vilca Choque
+        </p>
+
+        <p>
+            Mi perfil académico y personal | Universidad Católica San Pablo
+        </p>
+
     </footer>
 
 </div>
 
 <!-- BOTÓN VOLVER ARRIBA -->
-<button id="backTop" onclick="goTop()" title="Volver arriba">
+
+<button id="backTop" type="button" title="Volver arriba" aria-label="Volver arriba">
     ↑
 </button>
 
 <script>
 
-    // CAMBIAR ENTRE MODO CLARO Y OSCURO
-    function toggleTheme() {
+    /* =========================
+       MODO OSCURO Y CLARO
+    ========================= */
+
+    const themeButton = document.getElementById("themeButton");
+
+    themeButton.addEventListener("click", function () {
 
         document.body.classList.toggle("dark-mode");
 
-        const button = document.getElementById("themeButton");
+        const darkMode = document.body.classList.contains("dark-mode");
 
-        if (document.body.classList.contains("dark-mode")) {
-            button.textContent = "☀ Modo claro";
-        } else {
-            button.textContent = "☾ Modo oscuro";
-        }
-    }
+        themeButton.textContent = darkMode
+            ? "☀ Modo claro"
+            : "☾ Modo oscuro";
 
-    // MOSTRAR BOTÓN AL DESPLAZARSE
+    });
+
+    /* =========================
+       BOTÓN VOLVER ARRIBA
+    ========================= */
+
     const backTop = document.getElementById("backTop");
 
     window.addEventListener("scroll", function () {
@@ -623,20 +773,96 @@ linkedin.com/in/yasser-yarlaque-1715482b3"
 
     });
 
-    // VOLVER ARRIBA
-    function goTop() {
+    backTop.addEventListener("click", function () {
+
         window.scrollTo({
             top: 0,
             behavior: "smooth"
         });
-    }
 
-    // AÑO AUTOMÁTICO
+    });
+
+    /* =========================
+       AÑO AUTOMÁTICO
+    ========================= */
+
     document.getElementById("year").textContent =
         new Date().getFullYear();
+
+    /* =========================
+       ANIMACIONES AL DESPLAZARSE
+    ========================= */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
+            element.classList.add("visible");
+        });
+
+    }
+
+    /* =========================
+       RESALTAR SECCIÓN ACTUAL
+    ========================= */
+
+    const sections = document.querySelectorAll("header[id], section[id]");
+    const navLinks = document.querySelectorAll("nav a");
+
+    const sectionObserver = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                navLinks.forEach(function (link) {
+
+                    link.classList.remove("active");
+
+                    if (link.getAttribute("href") === "#" + entry.target.id) {
+                        link.classList.add("active");
+                    }
+
+                });
+
+            }
+
+        });
+
+    }, {
+        rootMargin: "-25% 0px -60% 0px"
+    });
+
+    sections.forEach(function (section) {
+        sectionObserver.observe(section);
+    });
 
 </script>
 
 </body>
 </html>
-
